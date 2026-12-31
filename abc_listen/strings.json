@@ -1,0 +1,37 @@
+{
+  "manifest": {
+    "name": "ABC Listen (unofficial)",
+    "description": "Play the podcasts, programmes and live stations saved in your ABC Listen (Australia) account. Not affiliated with the ABC."
+  },
+  "config_entries": {
+    "username": {
+      "label": "Email",
+      "description": "The email address of your ABC account."
+    },
+    "password": {
+      "label": "Password",
+      "description": "Used once to sign in. It is not stored."
+    },
+    "api_key": {
+      "label": "API key",
+      "description": "The key the ABC Listen app sends with its requests. The documentation of this provider explains where to find it."
+    },
+    "state": {
+      "label": "Your state",
+      "description": "Picks the local stream of triple j, Double J, Classic, Radio National and Kids listen.",
+      "options": {
+        "nsw": "New South Wales, ACT, Victoria or Tasmania",
+        "qld": "Queensland",
+        "sa": "South Australia",
+        "nt": "Northern Territory",
+        "wa": "Western Australia"
+      }
+    }
+  },
+  "setup_flow": {
+    "user": {
+      "title": "Sign in to ABC",
+      "description": "Sign in with the email and password of your ABC account. An account that only uses emailed codes, Apple or Facebook needs a password first."
+    }
+  }
+}

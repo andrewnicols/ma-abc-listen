@@ -1,0 +1,12 @@
+{
+  "type": "music",
+  "domain": "abc_listen",
+  "stage": "alpha",
+  "name": "ABC Listen (unofficial)",
+  "description": "Play the podcasts, programmes and live stations saved in your ABC Listen (Australia) account. Not affiliated with the ABC.",
+  "codeowners": ["@andrewnicols"],
+  "provides": ["podcast", "radio"],
+  "requirements": [],
+  "documentation": "https://github.com/andrewnicols/ma-abc-listen",
+  "multi_instance": true
+}
