@@ -1,0 +1,11 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ci:
+    uses: music-assistant/.github/.github/workflows/community_provider.yml@main
+    with:
+      folder: abc_listen
