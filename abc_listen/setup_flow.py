@@ -29,15 +29,46 @@ if TYPE_CHECKING:
     from music_assistant.models.setup_flow import SetupSession
 
 LOGGER = logging.getLogger(f"{MASS_LOGGER_NAME}.abc_listen")
+# The labels repeat strings.json. The server reads that file only for a provider from the
+# community catalog, not for one that the installer app copies into it.
+_STATE_NAMES = {
+    "nsw": "New South Wales, ACT, Victoria or Tasmania",
+    "qld": "Queensland",
+    "sa": "South Australia",
+    "nt": "Northern Territory",
+    "wa": "Western Australia",
+}
 ENTRIES = (
-    ConfigEntry(key=CONF_USERNAME, type=ConfigEntryType.STRING, required=True),
-    ConfigEntry(key=CONF_PASSWORD, type=ConfigEntryType.SECURE_STRING, required=True),
-    ConfigEntry(key=CONF_API_KEY, type=ConfigEntryType.SECURE_STRING, required=True),
+    ConfigEntry(
+        key=CONF_USERNAME,
+        type=ConfigEntryType.STRING,
+        required=True,
+        label="Email",
+        description="The email address of your ABC account.",
+    ),
+    ConfigEntry(
+        key=CONF_PASSWORD,
+        type=ConfigEntryType.SECURE_STRING,
+        required=True,
+        label="Password",
+        description="Used once to sign in. It is not stored.",
+    ),
+    ConfigEntry(
+        key=CONF_API_KEY,
+        type=ConfigEntryType.SECURE_STRING,
+        required=True,
+        label="API key",
+        description="The key the ABC Listen app sends with its requests. "
+        "The documentation of this provider explains where to find it.",
+    ),
     ConfigEntry(
         key=CONF_STATE,
         type=ConfigEntryType.STRING,
         required=True,
-        options=[ConfigValueOption(value=state) for state in STATES],
+        label="Your state",
+        description="Picks the local stream of triple j, Double J, Classic, Radio National "
+        "and Kids listen.",
+        options=[ConfigValueOption(value=state, title=_STATE_NAMES[state]) for state in STATES],
     ),
 )
 INVALID_KEY = "ABC refused the API key. Check it, or look for a newer one."

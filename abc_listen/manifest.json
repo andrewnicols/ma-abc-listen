@@ -1,7 +1,7 @@
 {
   "type": "music",
   "domain": "abc_listen",
-  "stage": "alpha",
+  "stage": "beta",
   "name": "ABC Listen (unofficial)",
   "description": "Play the podcasts, programmes and live stations saved in your ABC Listen (Australia) account. Not affiliated with the ABC.",
   "codeowners": ["@andrewnicols"],

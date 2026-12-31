@@ -66,7 +66,7 @@ def shows() -> str:
 
 def many_shows() -> str:
     """Look up as many shows as the provider asks for at once."""
-    found = batch("shows_query", [str(number) for number in range(9333652, 9333677)])
+    found = batch("shows_query", [str(number) for number in range(9333652, 9333702, 2)])
     return f"25 in one request, {sum(data is not None for data in found.values())} exist"
 
 
